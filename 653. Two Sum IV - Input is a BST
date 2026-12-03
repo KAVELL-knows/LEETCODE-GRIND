@@ -1,0 +1,22 @@
+class Solution:
+    def reverseWords(self, s: str) -> str:
+        s = list(s)
+
+        left = 0
+        right = 0
+
+        while right < len(s):
+            while right < len(s) and s[right] != " ":
+                right += 1
+
+            l, r = left, right - 1
+
+            while l < r:
+                s[l], s[r] = s[r], s[l]
+                l += 1
+                r -= 1
+
+            left = right + 1
+            right = right + 1
+
+        return "".join(s)
