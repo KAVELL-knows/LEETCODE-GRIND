@@ -1,0 +1,16 @@
+class Solution:
+    def wordPattern(self, pattern: str, s: str) -> bool:
+
+        words = s.split()
+
+        if len(pattern) != len(words):
+            return False
+
+        mapping = {}
+        reverse = {}
+
+        for i, j in zip(pattern, words):
+
+            if i in mapping:
+                if mapping[i] != j:
+                    return False
