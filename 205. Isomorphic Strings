@@ -1,0 +1,22 @@
+class Solution:
+    def isIsomorphic(self, s: str, t: str) -> bool:
+        if len(s) != len(t):
+            return False
+
+        reverse = {}
+        hashmap = {}
+
+        for i, j in zip(s, t):
+            if i in hashmap:
+                if hashmap[i] != j:
+                    return False
+            else:
+                hashmap[i] = j
+
+            if j in reverse:
+                if reverse[j] != i:
+                    return False
+            else:
+                reverse[j] = i 
+            
+        return True
