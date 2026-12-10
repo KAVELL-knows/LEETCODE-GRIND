@@ -1,0 +1,16 @@
+import math
+
+class Solution:
+    def hasGroupsSizeX(self, deck: list[int]) -> bool:
+        hashmap = {}
+
+        for i in deck:
+            if i in hashmap:
+                hashmap[i] += 1
+            else:
+                hashmap[i] = 1
+
+        if math.gcd(*hashmap.values()) > 1:
+            return True
+        else:
+            return False
