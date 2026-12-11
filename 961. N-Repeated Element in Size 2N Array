@@ -1,0 +1,15 @@
+class Solution:
+    def repeatedNTimes(self, nums: list[int]) -> int:
+        length = len(nums)
+        n = length // 2
+
+        hashmap = {}
+
+        for number in nums:
+            if number in hashmap:
+                hashmap[number] += 1
+            else:
+                hashmap[number] = 1
+
+            if hashmap[number] == n:
+                return number
