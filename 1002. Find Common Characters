@@ -1,0 +1,20 @@
+class Solution:
+    def commonChars(self, words: list[str]) -> list[str]:
+        min_freq = {}
+        for char in words[0]:
+            min_freq[char] = min_freq.get(char, 0) + 1
+            
+        for word in words[1:]:
+            curr_freq = {}
+            for char in word:
+                curr_freq[char] = curr_freq.get(char, 0) + 1
+                
+            for char in min_freq:
+                min_freq[char] = min(min_freq[char], curr_freq.get(char, 0))
+                
+        result = []
+        for char, count in min_freq.items():
+            for _ in range(count):
+                result.append(char)
+                
+        return result
