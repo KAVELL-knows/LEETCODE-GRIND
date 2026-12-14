@@ -1,0 +1,24 @@
+class Solution:
+    def findShortestSubArray(self, nums: list[int]) -> int:
+        hashmap = {}
+        first_seen = {}
+        last_seen = {}
+
+        for index, num in enumerate(nums):
+            if num not in hashmap:
+                hashmap[num] = 1
+                first_seen[num] = index
+            else:
+                hashmap[num] += 1
+            last_seen[num] = index
+
+        degree = max(hashmap.values())
+        smallest = len(nums)
+
+        for num in hashmap:
+            if hashmap[num] == degree:
+                length = last_seen[num] - first_seen[num] + 1
+                if length < smallest:
+                    smallest = length
+
+        return smallest
