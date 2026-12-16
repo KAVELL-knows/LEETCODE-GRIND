@@ -1,0 +1,24 @@
+class Solution:
+    def longestPalindrome(self, s: str) -> int:
+        hashmap = {}
+        palindrome = 0
+        has_odd = False
+
+        for i in s:
+            if i not in hashmap:
+                hashmap[i] = 1
+            else:
+                hashmap[i] += 1
+
+        for num in hashmap:
+            count = hashmap.get(num, 0)
+            palindrome += count
+            if count % 2 == 1:
+                palindrome = palindrome - 1
+                has_odd = True
+
+        if has_odd:
+            palindrome += 1
+        return palindrome 
+
+        
