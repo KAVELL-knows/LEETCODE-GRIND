@@ -1,0 +1,14 @@
+class Solution:
+    def isFascinating(self, n: int) -> bool:
+        if n > 333:
+            return False
+        else: 
+            number = (n * 1000000) + (n * 2 * 1000) + (n * 3)
+            if number < 123456789 or number > 987654321:
+                return False
+            elif '0' in str(number):
+                return False
+            elif len(set(str(number))) != 9:
+                return False
+            else:
+                return True
