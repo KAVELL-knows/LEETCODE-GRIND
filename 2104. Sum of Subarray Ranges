@@ -1,0 +1,18 @@
+class Solution:
+    def subArrayRanges(self, nums: List[int]) -> int:
+        n = len(nums)
+        total = 0
+        
+        for i in range(n):
+            current_min = nums[i]
+            current_max = nums[i]
+            
+            for j in range(i, n):
+                if nums[j] < current_min:
+                    current_min = nums[j]
+                if nums[j] > current_max:
+                    current_max = nums[j]
+                    
+                total += current_max - current_min
+                
+        return total
