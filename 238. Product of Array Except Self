@@ -1,0 +1,29 @@
+class Solution:
+    def productExceptSelf(self, nums: list[int]) -> list[int]:
+        product = 1
+        answer = []
+
+        count = 0 
+
+        for i in nums:
+            if i == 0:
+                count += 1 
+
+            if i != 0:
+                product *= i
+
+        if count > 1:
+            for l in nums:
+                answer.append(0)
+        elif count == 1:
+            for j in nums:
+                if j != 0:
+                    answer.append(0)
+                else:
+                    answer.append(product)
+        else:
+            for k in nums:
+                result = product // k
+                answer.append(result)
+
+        return answer
