@@ -1,0 +1,40 @@
+hashmap = {}
+answer = []
+
+for i in arr:
+    if i not in hashmap:
+        hashmap[i] = 1
+    else:
+        hashmap[i] += 1
+
+for j in hashmap:
+    if hashmap.get(j, 0) == 1:
+        answer.append(j)
+        if len(answer) == k:
+            return answer[-1]
+
+return ""
+
+
+
+
+
+
+THIS WAS A SLOWER APPROACH
+
+
+from collections import Counter
+
+arr = list(input().split())
+k = int(input())
+answer = []
+
+for i in arr:
+    num = arr.count(i)
+    if num == 1:
+        answer.append(i)
+        if len(answer) = k:
+          return answer[k-1]
+return ""
+
+
